@@ -69,6 +69,7 @@ Clone the repository:
 git clone https://github.com/Tejakonkipudi/logsentry.git
 cd logsentry
 ```
+if it doesn't work then change .enviornment mode to check
 
 Run the analyzer:
 

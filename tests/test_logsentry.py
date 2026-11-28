@@ -67,3 +67,29 @@ def test_no_password_spraying_below_threshold():
     alerts = detect_password_spraying(entries, 5)
 
     assert alerts == []
+
+def test_no_alert_failures_spread_over_one_hour():
+    entries = [
+        make_entry("2026-11-24 10:00:00", "admin", "192.168.1.50"),
+        make_entry("2026-11-24 10:15:00", "admin", "192.168.1.50"),
+        make_entry("2026-11-24 10:30:00", "admin", "192.168.1.50"),
+        make_entry("2026-11-24 10:45:00", "admin", "192.168.1.50"),
+        make_entry("2026-11-24 11:00:00", "admin", "192.168.1.50"),
+    ]
+
+    alerts = find_window_alerts(entries, "ip", 5, 2)
+
+    assert alerts == []
+
+def test_successful_logins_are_not_counted():
+    entries = [
+        make_entry("2026-11-24 10:00:00", "admin", "192.168.1.60"),
+        make_entry("2026-11-24 10:00:10", "admin", "192.168.1.60"),
+        make_entry("2026-11-24 10:00:20", "admin", "192.168.1.60"),
+        make_entry("2026-11-24 10:00:30", "admin", "192.168.1.60"),
+        make_entry("2026-11-24 10:00:40", "admin", "192.168.1.60", "SUCCESS"),
+    ]
+
+    alerts = find_window_alerts(entries, "ip", 5, 2)
+
+    assert alerts == []

@@ -177,3 +177,42 @@ LogSentry is intended for educational and defensive cybersecurity purposes. It u
 - **Week 2:** Brute-force and password-spraying detection completed.
 - **Week 3:** Linux log parsing, error handling, and CSV/JSON alert reporting completed.
 - **Testing:** 10 automated tests passing.
+## Week 4 – Dashboard and Incident Summary
+
+### Streamlit SOC Dashboard
+
+LogSentry now includes a Streamlit dashboard for interactive authentication log analysis.
+
+**Dashboard features:**
+- Upload standard and Linux authentication log files.
+- View total logins, failed logins, successful logins and security alerts.
+- Visualize failed login activity over time.
+- Identify flagged IP addresses and detection rules.
+- View detailed security alerts.
+- Download alert reports in CSV and JSON formats.
+- Configure detection thresholds.
+
+### Installation
+
+Install the required packages:
+
+```bash
+python -m pip install streamlit pandas
+```
+
+### Run the Dashboard
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal.
+
+### Incident Report
+
+See [INCIDENT.md](INCIDENT.md) for the incident timeline, detection results and security recommendations.
+
+### Ethical Use
+
+LogSentry is an educational security monitoring project. Use only authorized log files and systems. Sample logs contain synthetic data.
+

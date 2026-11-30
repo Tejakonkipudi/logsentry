@@ -1,17 +1,18 @@
+
 # LogSentry – Authentication Log Analyzer & Brute-Force Detector
 
-A Python-based cybersecurity project that analyzes authentication logs, detects repeated failed login attempts, identifies brute-force attacks and password spraying, and generates security alerts.
+A Python-based defensive cybersecurity project that analyzes authentication logs, detects brute-force attacks and password spraying, and generates security alerts in terminal, CSV, and JSON formats.
 
 **Project:** Cybersecurity Virtual Internship – SkillMe  
 **Language:** Python  
 **Testing:** Pytest  
-**Repository:** [GitHub – LogSentry](https://github.com/Tejakonkipudi/logsentry)
+**Repository:** https://github.com/Tejakonkipudi/logsentry
 
 ## Project Overview
 
-LogSentry is a lightweight defensive security tool designed to analyze authentication logs and identify suspicious login activity.
+LogSentry is a lightweight security tool designed to analyze authentication logs and identify suspicious login activity.
 
-It parses log entries, extracts usernames and IP addresses, counts successful and failed login attempts, and detects suspicious patterns using configurable thresholds and time windows.
+It extracts timestamps, usernames, IP addresses, and login statuses. It detects suspicious login patterns using configurable thresholds and time windows.
 
 ## Features
 
@@ -19,7 +20,7 @@ It parses log entries, extracts usernames and IP addresses, counts successful an
 - Parses authentication logs line by line.
 - Extracts timestamps, usernames, IP addresses, and login statuses.
 - Uses Python regular expressions.
-- Handles malformed log entries without crashing.
+- Handles malformed log entries.
 - Generates login activity summaries.
 
 ### Week 2 – Threat Detection
@@ -27,8 +28,17 @@ It parses log entries, extracts usernames and IP addresses, counts successful an
 - Identifies repeated failed login attempts by username.
 - Uses a sliding time window for brute-force detection.
 - Detects password spraying across multiple usernames.
-- Supports configurable failure thresholds and detection windows.
+- Supports configurable detection thresholds and time windows.
 - Excludes successful logins from failed-login detection.
+
+### Week 3 – Real Log Formats and Alert Reports
+- Supports standard authentication log format.
+- Supports Linux SSH authentication logs (`auth.log`).
+- Provides format selection using `--format`.
+- Handles missing files and empty log files.
+- Skips malformed log entries without crashing.
+- Exports security alerts to CSV and JSON.
+- Displays a formatted security alert report in the terminal.
 
 ## Detection Configuration
 
@@ -44,6 +54,7 @@ It parses log entries, extracts usernames and IP addresses, counts successful an
 - Regular Expressions (Regex)
 - Datetime
 - Collections (Counter and defaultdict)
+- CSV and JSON
 - Pytest
 - Git and GitHub
 
@@ -51,17 +62,18 @@ It parses log entries, extracts usernames and IP addresses, counts successful an
 
 ```text
 LogSentry/
-│
-├── logsentry.py
-├── sample_auth.log
-├── README.md
-├── .gitignore
-│
-└── tests/
-    └── test_logsentry.py
+|
+|-- logsentry.py
+|-- sample_auth.log
+|-- sample_linux_auth.log
+|-- README.md
+|-- .gitignore
+|
+|-- tests/
+|   |-- test_logsentry.py
 ```
 
-## Installation and Usage
+## Installation
 
 Clone the repository:
 
@@ -69,25 +81,58 @@ Clone the repository:
 git clone https://github.com/Tejakonkipudi/logsentry.git
 cd logsentry
 ```
-if it doesn't work then change .enviornment mode to check
 
-Run the analyzer:
+Create and activate a virtual environment (Windows PowerShell):
 
-```bash
-python logsentry.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Run with custom detection settings:
+Install pytest:
 
-```bash
-python logsentry.py --threshold 3 --window 2
+```powershell
+python -m pip install pytest
 ```
 
-Customize password spraying detection:
+## Usage
+
+### Analyze standard authentication logs
 
 ```bash
-python logsentry.py --spray-threshold 5
+python logsentry.py sample_auth.log --format standard
 ```
+
+### Analyze Linux SSH authentication logs
+
+```bash
+python logsentry.py sample_linux_auth.log --format linux
+```
+
+### Customize detection settings
+
+```bash
+python logsentry.py sample_auth.log --format standard --threshold 3 --window 2
+```
+
+### Customize password spraying detection
+
+```bash
+python logsentry.py sample_auth.log --format standard --spray-threshold 5
+```
+
+### Generate CSV and JSON reports
+
+```bash
+python logsentry.py sample_auth.log --format standard --csv alerts.csv --json alerts.json
+```
+
+The generated reports contain:
+- Time
+- IP address
+- Username
+- Alert count
+- Detection rule name
 
 ## Automated Testing
 
@@ -97,7 +142,7 @@ Run the test suite:
 python -m pytest -v
 ```
 
-**Current test result: 6 passed**
+**Current test result: 10 passed**
 
 The tests cover:
 
@@ -107,15 +152,20 @@ The tests cover:
 4. No password spraying alert below its threshold.
 5. No alert when failures are spread over one hour.
 6. Successful logins are not counted as failed attempts.
+7. Linux authentication log parsing.
+8. Missing log file handling.
+9. Empty log file handling.
+10. CSV and JSON report generation.
 
 ## Sample Security Findings
 
-The sample authentication log includes generated test scenarios for:
+The sample authentication logs contain generated test scenarios for:
 
 - Repeated failed login attempts from a single IP.
 - Multiple usernames targeted from one IP.
 - Successful login activity.
 - Malformed log entries.
+- Brute-force and password-spraying alerts.
 
 ## Legal and Ethical Disclaimer
 
@@ -123,7 +173,7 @@ LogSentry is intended for educational and defensive cybersecurity purposes. It u
 
 ## Project Status
 
-**Week 1:** Authentication log parser completed.  
-**Week 2:** Brute-force and password spraying detection completed, with six passing automated tests.
-
-More improvements may be added in future development.
+- **Week 1:** Authentication log parser completed.
+- **Week 2:** Brute-force and password-spraying detection completed.
+- **Week 3:** Linux log parsing, error handling, and CSV/JSON alert reporting completed.
+- **Testing:** 10 automated tests passing.
